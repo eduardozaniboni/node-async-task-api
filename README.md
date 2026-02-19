@@ -40,28 +40,28 @@ Este projeto foi criado como exercício prático para cobrir os requisitos de um
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │                         CLIENTE                              │
-│                  (Postman / Frontend)                         │
+│                  (Postman / Frontend)                        │
 └────────────┬───────────────────────────────┬─────────────────┘
              │ POST /auth/login              │ POST /tasks
              │                               │ GET /tasks/:id
              ▼                               ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                     EXPRESS SERVER (porta 3000)               │
+│                    EXPRESS SERVER (porta 3000)               │
 │                                                              │
 │  ┌─────────────┐    ┌──────────────────┐                     │
-│  │ Auth Routes  │    │  Task Routes     │                     │
-│  │ POST /login  │    │  POST /  (auth)  │                     │
+│  │ Auth Routes │    │  Task Routes     │                     │
+│  │ POST /login │    │  POST /  (auth)  │                     │
 │  └──────┬──────┘    │  GET /:id (auth) │                     │
 │         │           └────────┬─────────┘                     │
 │         ▼                    ▼                               │
 │  ┌─────────────┐    ┌──────────────────┐                     │
-│  │ Auth Ctrl    │    │  Task Ctrl       │                     │
+│  │ Auth Ctrl   │    │  Task Ctrl       │                     │
 │  └──────┬──────┘    └────────┬─────────┘                     │
 │         │                    │                               │
 │         ▼                    ▼                               │
 │  ┌─────────────┐    ┌──────────────────┐                     │
-│  │ Auth Service │    │  Task Service    │──────┐              │
-│  │ (JWT)        │    │  (UUID + Queue)  │      │              │
+│  │ Auth Service│    │  Task Service    │──────┐              │
+│  │ (JWT)       │    │  (UUID + Queue)  │      │              │
 │  └─────────────┘    └──────────────────┘      │              │
 └───────────────────────────────────────────────┼──────────────┘
                                                 │
@@ -80,7 +80,7 @@ Este projeto foi criado como exercício prático para cobrir os requisitos de um
                                             │
                                             ▼
                                ┌────────────────────────┐
-                               │  WORKER (processo sep.) │
+                               │  WORKER (processo sep.)│
                                │                        │
                                │  1. Consome job        │
                                │  2. Status → processing│
@@ -518,3 +518,4 @@ Este projeto é um MVP para demonstração. Algumas melhorias para produção se
 - [ ] **Webhook** notificando quando uma tarefa for concluída
 - [ ] **Logs estruturados** (Winston ou Pino) para observabilidade
 - [ ] **Scheduler** (cron com BullMQ) para limpar tarefas antigas automaticamente
+
